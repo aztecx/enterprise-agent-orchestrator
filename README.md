@@ -6,6 +6,9 @@
 ![226 Tests Passing](https://img.shields.io/badge/Tests-226%20Passing-brightgreen)
 ![180 Mock Tools](https://img.shields.io/badge/Mock%20Tools-180%20Across%206%20Domains-purple)
 
+> **Research & Engineering Note (Work in Progress):**  
+> This is an active, open-source research project built to empirically compare agentic tool-routing architectures—not a commercial product. The benchmark is deliberately difficult: it grades exact tool-set F1 across **180 overlapping tools**, multi-turn ambiguity, and adversarial distractors using a fast, cost-effective model (`gpt-4o-mini`, `temperature=0`) so routing trade-offs stand out clearly. Because of that strict grading, **relative gains and cost/latency trade-offs** (e.g., lifting Agentic Discovery from `0.251` to `0.537` F1 and reaching `1.000` on single-tool lookups) matter far more than chasing a 99% vanity score.
+
 Production AI agents operating across large enterprise tool catalogs (180+ tools) exceed LLM function-calling limits (such as OpenAI's 128-tool cap), bloat prompt token costs, and suffer sharp accuracy degradation from overlapping distractors. **Enterprise Agent Orchestrator** is an experimental routing engine and evaluation harness that benchmarks **five dynamic tool-routing architectures** on a deterministic, SQLite-backed 180-tool DevOps testbed (`ApexCloud Engineering`).
 
 ---
@@ -36,7 +39,7 @@ flowchart LR
 
 ## Benchmark Results (v1)
 
-Evaluated across **100 multi-turn and single-turn DevOps cases** (`data/eval_suite.json`) spanning 6 enterprise domains (`github`, `tickets`, `slack`, `cloud`, `incidents`, `docs`) using `gpt-4o-mini` (`temperature=0`, `TOP_K=15`). Detailed iteration notes are tracked in [BENCHMARK_LOG.md](BENCHMARK_LOG.md).
+Evaluated across **100 multi-turn and single-turn DevOps cases** (`data/eval_suite.json`) spanning 6 enterprise domains (`github`, `tickets`, `slack`, `cloud`, `incidents`, `docs`) using `gpt-4o-mini` (`temperature=0`, `TOP_K=15`). 
 
 ### Headline Comparison
 
