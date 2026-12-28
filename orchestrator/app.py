@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from orchestrator.agent import AgentOrchestrator
 from orchestrator.config import Settings, load_settings
 from orchestrator.routers import create_router
-from orchestrator.schema_utils import fetch_tools
+from orchestrator.schema_utils import enrich_tool_descriptions, fetch_tools
 
 logger = logging.getLogger("orchestrator.app")
 
@@ -23,10 +23,13 @@ class ChatRequest(BaseModel):
 
 def _load_tools_safe(settings: Settings, http_client: httpx.Client) -> list[dict[str, Any]]:
     try:
-        return fetch_tools(settings.mock_server_url, http_client=http_client)
+        tools = fetch_tools(settings.mock_server_url, http_client=http_client)
     except httpx.HTTPError as exc:
         logger.warning("Could not fetch tools from %s: %s", settings.mock_server_url, exc)
         return []
+    if settings.enrich_tool_descriptions:
+        tools = enrich_tool_descriptions(tools)
+    return tools
 
 
 @asynccontextmanager
@@ -59,6 +62,8 @@ def health() -> dict[str, Any]:
         "strategy": settings.router_strategy,
         "model": settings.openai_model,
         "tool_count": len(app.state.tools),
+        "enrich_tool_descriptions": settings.enrich_tool_descriptions,
+        "strict_execution_prompt": settings.strict_execution_prompt,
     }
 
 

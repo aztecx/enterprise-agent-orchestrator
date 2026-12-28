@@ -20,6 +20,14 @@ SYSTEM_PROMPT = (
     "confirm=true; handle tool error responses gracefully and explain any issues clearly."
 )
 
+STRICT_EXECUTION_ADDENDUM = (
+    "\n\nExecution Rules:\n"
+    "When the user asks to look up, list, search, investigate, or update engineering records, "
+    "you MUST execute the relevant available tool(s) immediately rather than asking for optional "
+    "filters first. Pass `{}` when listing or searching records if no specific ID or filter was "
+    "given, unless the user explicitly asked not to call tools."
+)
+
 DISCOVERY_SYSTEM_ADDENDUM = (
     "\n\nTool Discovery & Execution Rules:\n"
     "1. You start with only `grep_tools`. Calling `grep_tools` ONLY unlocks tools—it does "
@@ -109,9 +117,12 @@ class AgentOrchestrator:
     def run(self, messages: list[str]) -> dict[str, Any]:
         """Run a multi-turn conversation and return recorded tool calls, usage, and final text."""
         supports_discovery = callable(getattr(self.router, "search", None))
-        system_prompt = (
-            SYSTEM_PROMPT + DISCOVERY_SYSTEM_ADDENDUM if supports_discovery else SYSTEM_PROMPT
-        )
+        if supports_discovery:
+            system_prompt = SYSTEM_PROMPT + DISCOVERY_SYSTEM_ADDENDUM
+        elif self.settings.strict_execution_prompt:
+            system_prompt = SYSTEM_PROMPT + STRICT_EXECUTION_ADDENDUM
+        else:
+            system_prompt = SYSTEM_PROMPT
         max_iters = (
             max(self.max_iterations_per_turn, 10)
             if supports_discovery

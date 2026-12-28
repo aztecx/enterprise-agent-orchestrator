@@ -1,4 +1,7 @@
 """Fetch and sanitize tool schemas from mock_server for OpenAI function calling."""
+import copy
+import json
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -80,3 +83,34 @@ def fetch_tools(
     resp.raise_for_status()
     raw_tools = resp.json().get("tools", [])
     return [sanitize_tool_schema(tool) for tool in raw_tools]
+
+
+def enrich_tool_descriptions(
+    tools: list[dict[str, Any]],
+    summaries_path: str | Path = "data/tool_summaries_cache.json",
+) -> list[dict[str, Any]]:
+    """Return deep copies of tools with cached 1-sentence descriptions applied."""
+    path = Path(summaries_path)
+    summaries: dict[str, str] = {}
+    if path.exists():
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(payload, dict):
+                summaries = {
+                    k: v.strip()
+                    for k, v in payload.items()
+                    if isinstance(k, str) and isinstance(v, str) and v.strip()
+                }
+        except (OSError, ValueError):
+            summaries = {}
+
+    enriched: list[dict[str, Any]] = []
+    for tool in tools:
+        cloned = copy.deepcopy(tool)
+        fn = cloned.get("function")
+        if isinstance(fn, dict):
+            name = fn.get("name", "")
+            if name in summaries:
+                fn["description"] = summaries[name]
+        enriched.append(cloned)
+    return enriched

@@ -6,8 +6,11 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1]))
 
+import pytest
+
+import benchmark.runner as bench_runner
 from mock_server.registry import registry
-from orchestrator.agent import AgentOrchestrator
+from orchestrator.agent import STRICT_EXECUTION_ADDENDUM, AgentOrchestrator
 from orchestrator.config import Settings
 from orchestrator.routers import (
     BM25Router,
@@ -24,7 +27,7 @@ from orchestrator.routers.grep_router import (
     MAX_GREP_LIMIT,
     normalize_tokens,
 )
-from orchestrator.schema_utils import sanitize_tool_schema
+from orchestrator.schema_utils import enrich_tool_descriptions, sanitize_tool_schema
 
 
 def _sanitized_tools():
@@ -446,6 +449,156 @@ def test_agent_excludes_grep_tools_and_tracks_discovery_across_turns():
     assert len(disc["searches"]) == 2
     assert disc["searches"][0]["total_matches"] == 0
     assert disc["searches"][1]["total_matches"] > 0
+
+
+def test_enrich_tool_descriptions_non_mutating(tmp_path):
+    tools = _sanitized_tools()
+    orig_desc = tools[0]["function"]["description"]
+    target_name = tools[0]["function"]["name"]
+
+    cache = tmp_path / "summaries.json"
+    cache.write_text(
+        json.dumps({target_name: "Enriched one-sentence summary for testing."}),
+        encoding="utf-8",
+    )
+
+    enriched = enrich_tool_descriptions(tools, summaries_path=cache)
+    assert enriched[0]["function"]["description"] == "Enriched one-sentence summary for testing."
+    # Original input list must not be mutated.
+    assert tools[0]["function"]["description"] == orig_desc
+
+    # Missing cache file returns unchanged deep copies safely.
+    unchanged = enrich_tool_descriptions(tools, summaries_path=tmp_path / "missing.json")
+    assert unchanged[0]["function"]["description"] == orig_desc
+    assert unchanged[0] is not tools[0]
+
+
+def test_vector_router_invalidates_cache_on_description_change(tmp_path):
+    tools = _sanitized_tools()
+    cache_file = tmp_path / "tool_embeddings_cache.json"
+
+    client_1 = _FakeOpenAIClient()
+    VectorRouter(tools, client=client_1, model="text-embedding-3-small", cache_path=cache_file)
+    assert len(client_1.embeddings.calls) == 1
+
+    # Same model + same tool names, but one tool description changed -> must re-embed.
+    cache = tmp_path / "summaries.json"
+    cache.write_text(
+        json.dumps({tools[0]["function"]["name"]: "Updated rich summary description."}),
+        encoding="utf-8",
+    )
+    enriched_tools = enrich_tool_descriptions(tools, summaries_path=cache)
+
+    client_2 = _FakeOpenAIClient()
+    VectorRouter(
+        enriched_tools,
+        client=client_2,
+        model="text-embedding-3-small",
+        cache_path=cache_file,
+    )
+    assert len(client_2.embeddings.calls) == 1
+
+    # Re-initializing with the same enriched tools hits the updated cache (0 API calls).
+    client_3 = _FakeOpenAIClient()
+    VectorRouter(
+        enriched_tools,
+        client=client_3,
+        model="text-embedding-3-small",
+        cache_path=cache_file,
+    )
+    assert len(client_3.embeddings.calls) == 0
+
+
+def test_agent_strict_execution_prompt_toggle():
+    tools = _sanitized_tools()
+    router = BM25Router(tools)
+
+    class _CaptureClient:
+        def __init__(self) -> None:
+            self.captured_system: list[str] = []
+            self.chat = SimpleNamespace(completions=SimpleNamespace(create=self._create))
+
+        def _create(self, **kwargs):
+            self.captured_system.append(kwargs["messages"][0]["content"])
+            msg = SimpleNamespace(content="Done.", tool_calls=None)
+            return SimpleNamespace(
+                choices=[SimpleNamespace(message=msg)],
+                usage=SimpleNamespace(total_tokens=20),
+            )
+
+    base_kwargs = {
+        "openai_api_key": "test",
+        "openai_model": "gpt-4o-mini",
+        "embedding_model": "text-embedding-3-small",
+        "mock_server_url": "http://localhost:8000",
+        "router_strategy": "bm25",
+        "top_k": 15,
+        "port": 8001,
+    }
+
+    client_off = _CaptureClient()
+    AgentOrchestrator(
+        router=router,
+        settings=Settings(**base_kwargs, strict_execution_prompt=False),
+        openai_client=client_off,
+    ).run(["List repos"])
+    assert STRICT_EXECUTION_ADDENDUM not in client_off.captured_system[0]
+
+    client_on = _CaptureClient()
+    AgentOrchestrator(
+        router=router,
+        settings=Settings(**base_kwargs, strict_execution_prompt=True),
+        openai_client=client_on,
+    ).run(["List repos"])
+    assert STRICT_EXECUTION_ADDENDUM in client_on.captured_system[0]
+
+
+def test_runner_health_strategy_check(monkeypatch, tmp_path):
+    assert bench_runner.strategy_matches_health("vector", "vector") is True
+    assert bench_runner.strategy_matches_health("vector", "vector_enriched") is True
+    assert bench_runner.strategy_matches_health("vector", "bm25_enriched") is False
+
+    eval_file = tmp_path / "eval.json"
+    eval_file.write_text(
+        json.dumps(
+            [
+                {
+                    "id": "t-1",
+                    "category": "single_tool_lookup",
+                    "messages": ["hi"],
+                    "expected_tools": [],
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    def _fake_http(url, method="GET", payload=None):
+        if url.endswith("/health"):
+            return {"status": "ok", "strategy": "vector"}
+        if url.endswith("/reset"):
+            return {"ok": True}
+        return {"tool_calls": [], "usage": {"total_tokens": 10}}
+
+    monkeypatch.setattr(bench_runner, "http", _fake_http)
+
+    # Suffixed ablation name matching running base strategy passes pre-flight check.
+    summary = bench_runner.run(
+        "http://localhost:8001/chat",
+        "vector_enriched",
+        str(eval_file),
+        str(tmp_path / "out.json"),
+    )
+    assert summary["strategy_name"] == "vector_enriched"
+
+    # Mismatched base strategy fails fast with SystemExit.
+    with pytest.raises(SystemExit, match="Strategy mismatch"):
+        bench_runner.run(
+            "http://localhost:8001/chat",
+            "bm25_enriched",
+            str(eval_file),
+            str(tmp_path / "out2.json"),
+        )
 
 
 def test_create_router_factory(tmp_path):

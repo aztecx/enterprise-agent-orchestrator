@@ -11,11 +11,18 @@ def http(url,method='GET',payload=None):
     data=json.dumps(payload).encode() if payload is not None else None
     req=Request(url,method=method,data=data,headers={'Content-Type':'application/json'})
     with urlopen(req,timeout=60) as r: return json.loads(r.read())
+def strategy_matches_health(reported_strategy: str, requested_strategy: str) -> bool:
+    """Allow exact strategy matches or suffixed ablation labels like 'vector_enriched'."""
+    return requested_strategy == reported_strategy or requested_strategy.startswith(
+        f"{reported_strategy}_"
+    )
+
+
 def run(endpoint,strategy,eval_path,output):
     cases=json.loads(Path(eval_path).read_text()); base=endpoint.rsplit('/chat',1)[0]; rows=[]
     try: health=http(base+'/health','GET')
     except Exception: health=None  # noqa: BLE001
-    if isinstance(health,dict) and 'strategy' in health and health['strategy']!=strategy:
+    if isinstance(health,dict) and 'strategy' in health and not strategy_matches_health(health['strategy'],strategy):
         raise SystemExit(f"Strategy mismatch: {base}/health reports strategy={health['strategy']!r}, expected {strategy!r}. Update .env and restart the server.")
     for case in cases:
         try: http(base+'/reset','POST',{})

@@ -5,6 +5,12 @@ from dataclasses import dataclass
 from dotenv import load_dotenv
 
 
+def _parse_bool(value: str | None, default: bool = False) -> bool:
+    if value is None:
+        return default
+    return value.strip().lower() in ("true", "1", "yes")
+
+
 @dataclass(frozen=True)
 class Settings:
     """Runtime settings for the orchestrator service."""
@@ -16,6 +22,8 @@ class Settings:
     router_strategy: str
     top_k: int
     port: int
+    enrich_tool_descriptions: bool = False
+    strict_execution_prompt: bool = False
 
 
 def load_settings() -> Settings:
@@ -29,4 +37,6 @@ def load_settings() -> Settings:
         router_strategy=os.getenv("ROUTER_STRATEGY", "passthrough"),
         top_k=int(os.getenv("TOP_K", "15")),
         port=int(os.getenv("ORCHESTRATOR_PORT", "8001")),
+        enrich_tool_descriptions=_parse_bool(os.getenv("ENRICH_TOOL_DESCRIPTIONS"), False),
+        strict_execution_prompt=_parse_bool(os.getenv("STRICT_EXECUTION_PROMPT"), False),
     )

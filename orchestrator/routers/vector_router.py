@@ -1,4 +1,5 @@
 """Dense vector embedding tool routing strategy."""
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -21,6 +22,12 @@ def _tool_text(tool: dict[str, Any]) -> str:
     name = fn.get("name", "")
     description = fn.get("description", "")
     return f"{name} ({name.replace('_', ' ')}): {description}"
+
+
+def _content_hash(texts: list[str]) -> str:
+    """Compute a deterministic SHA-256 hash over ordered tool texts."""
+    encoded = json.dumps(texts, ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
 
 
 class VectorRouter(BaseRouter):
@@ -53,7 +60,9 @@ class VectorRouter(BaseRouter):
     def _tool_names(self) -> list[str]:
         return [tool.get("function", {}).get("name", "") for tool in self.tools]
 
-    def _try_load_cache(self, expected_names: list[str]) -> np.ndarray | None:
+    def _try_load_cache(
+        self, expected_names: list[str], expected_hash: str
+    ) -> np.ndarray | None:
         if not self.cache_path.exists():
             return None
         try:
@@ -64,6 +73,7 @@ class VectorRouter(BaseRouter):
         if (
             payload.get("model") != self.model
             or payload.get("tool_names") != expected_names
+            or payload.get("content_hash") != expected_hash
             or not isinstance(payload.get("embeddings"), list)
             or len(payload["embeddings"]) != len(expected_names)
         ):
@@ -74,27 +84,31 @@ class VectorRouter(BaseRouter):
             return None
         return _l2_normalize(matrix)
 
-    def _save_cache(self, tool_names: list[str], matrix: np.ndarray) -> None:
+    def _save_cache(
+        self, tool_names: list[str], content_hash: str, matrix: np.ndarray
+    ) -> None:
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "model": self.model,
             "tool_names": tool_names,
+            "content_hash": content_hash,
             "embeddings": matrix.tolist(),
         }
         self.cache_path.write_text(json.dumps(payload), encoding="utf-8")
 
     def _load_or_build_embeddings(self) -> np.ndarray:
         tool_names = self._tool_names()
-        cached = self._try_load_cache(tool_names)
+        texts = [_tool_text(tool) for tool in self.tools]
+        content_hash = _content_hash(texts)
+        cached = self._try_load_cache(tool_names, content_hash)
         if cached is not None:
             return cached
 
-        texts = [_tool_text(tool) for tool in self.tools]
         response = self.client.embeddings.create(model=self.model, input=texts)
         ordered = sorted(response.data, key=lambda item: item.index)
         matrix = np.asarray([item.embedding for item in ordered], dtype=np.float32)
         normalized = _l2_normalize(matrix)
-        self._save_cache(tool_names, normalized)
+        self._save_cache(tool_names, content_hash, normalized)
         return normalized
 
     def select_tools(
