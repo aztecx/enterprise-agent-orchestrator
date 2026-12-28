@@ -1,0 +1,128 @@
+"""Dense vector embedding tool routing strategy."""
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from openai import OpenAI
+
+from orchestrator.routers.base import BaseRouter
+
+
+def _l2_normalize(vectors: np.ndarray) -> np.ndarray:
+    """L2-normalize a 1D vector or 2D row-major matrix of vectors."""
+    norms = np.linalg.norm(vectors, axis=-1, keepdims=True)
+    safe_norms = np.where(norms == 0, 1.0, norms)
+    return vectors / safe_norms
+
+
+def _tool_text(tool: dict[str, Any]) -> str:
+    fn = tool.get("function", {})
+    name = fn.get("name", "")
+    description = fn.get("description", "")
+    return f"{name} ({name.replace('_', ' ')}): {description}"
+
+
+class VectorRouter(BaseRouter):
+    """Selects tools by cosine similarity over dense OpenAI embeddings."""
+
+    def __init__(
+        self,
+        tools: list[dict[str, Any]],
+        client: OpenAI | None = None,
+        model: str = "text-embedding-3-small",
+        cache_path: str | Path = "data/tool_embeddings_cache.json",
+        api_key: str | None = None,
+    ) -> None:
+        super().__init__(tools)
+        self._client = client
+        self._api_key = api_key
+        self.model = model
+        self.cache_path = Path(cache_path)
+        self._matrix: np.ndarray = np.empty((0, 0), dtype=np.float32)
+
+        if self.tools:
+            self._matrix = self._load_or_build_embeddings()
+
+    @property
+    def client(self) -> OpenAI:
+        if self._client is None:
+            self._client = OpenAI(api_key=self._api_key or None)
+        return self._client
+
+    def _tool_names(self) -> list[str]:
+        return [tool.get("function", {}).get("name", "") for tool in self.tools]
+
+    def _try_load_cache(self, expected_names: list[str]) -> np.ndarray | None:
+        if not self.cache_path.exists():
+            return None
+        try:
+            payload = json.loads(self.cache_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+
+        if (
+            payload.get("model") != self.model
+            or payload.get("tool_names") != expected_names
+            or not isinstance(payload.get("embeddings"), list)
+            or len(payload["embeddings"]) != len(expected_names)
+        ):
+            return None
+
+        matrix = np.asarray(payload["embeddings"], dtype=np.float32)
+        if matrix.ndim != 2 or matrix.shape[0] != len(expected_names):
+            return None
+        return _l2_normalize(matrix)
+
+    def _save_cache(self, tool_names: list[str], matrix: np.ndarray) -> None:
+        self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "model": self.model,
+            "tool_names": tool_names,
+            "embeddings": matrix.tolist(),
+        }
+        self.cache_path.write_text(json.dumps(payload), encoding="utf-8")
+
+    def _load_or_build_embeddings(self) -> np.ndarray:
+        tool_names = self._tool_names()
+        cached = self._try_load_cache(tool_names)
+        if cached is not None:
+            return cached
+
+        texts = [_tool_text(tool) for tool in self.tools]
+        response = self.client.embeddings.create(model=self.model, input=texts)
+        ordered = sorted(response.data, key=lambda item: item.index)
+        matrix = np.asarray([item.embedding for item in ordered], dtype=np.float32)
+        normalized = _l2_normalize(matrix)
+        self._save_cache(tool_names, normalized)
+        return normalized
+
+    def select_tools(
+        self,
+        query: str,
+        history: list[dict[str, Any]],
+        top_k: int,
+    ) -> list[dict[str, Any]]:
+        if top_k <= 0 or not self.tools or self._matrix.size == 0:
+            return []
+
+        recent_user_msgs = [
+            msg["content"]
+            for msg in history
+            if msg.get("role") == "user" and isinstance(msg.get("content"), str)
+        ][-2:]
+        search_text = " ".join([*recent_user_msgs, query]).strip()
+        if not search_text:
+            return self.tools[:top_k]
+
+        response = self.client.embeddings.create(model=self.model, input=[search_text])
+        query_vec = np.asarray(response.data[0].embedding, dtype=np.float32)
+        query_vec = _l2_normalize(query_vec)
+
+        scores = self._matrix @ query_vec
+        ranked_indices = sorted(
+            range(len(self.tools)),
+            key=lambda idx: float(scores[idx]),
+            reverse=True,
+        )
+        return [self.tools[idx] for idx in ranked_indices[:top_k]]

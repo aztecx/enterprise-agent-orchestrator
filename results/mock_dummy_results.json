@@ -1,0 +1,19 @@
+{
+  "strategy_name": "dummy",
+  "cases": 2,
+  "mean_f1": 0.5,
+  "p50_latency_ms": 10,
+  "p95_latency_ms": 20,
+  "rows": [
+    {
+      "category": "single_tool_lookup",
+      "f1": 1,
+      "tokens": 20
+    },
+    {
+      "category": "workflow",
+      "f1": 0,
+      "tokens": 30
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+apexcloud.sqlite3
+.pytest_cache/
+data/tool_embeddings_cache.json
+data/tool_summaries_cache.json

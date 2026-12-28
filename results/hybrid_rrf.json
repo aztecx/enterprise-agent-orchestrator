@@ -1,0 +1,2056 @@
+{
+  "strategy_name": "hybrid_rrf",
+  "cases": 100,
+  "mean_f1": 0.44942857142857146,
+  "p50_latency_ms": 9042.332900000474,
+  "p95_latency_ms": 20141.936399999395,
+  "rows": [
+    {
+      "id": "lookup-01",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "slack_get_channel_history"
+      ],
+      "actual_tools": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 5369.919200000368,
+      "tool_call_count": 0,
+      "tokens": 1686,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-02",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "github_list_repositories"
+      ],
+      "actual_tools": [
+        "github_list_repositories"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 5933.869599999525,
+      "tool_call_count": 1,
+      "tokens": 3404,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-03",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "github_list_pull_requests"
+      ],
+      "actual_tools": [
+        "github_list_pull_requests"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 10324.215399999957,
+      "tool_call_count": 1,
+      "tokens": 4714,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-04",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "tickets_list_issues"
+      ],
+      "actual_tools": [
+        "tickets_list_issues"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 12339.708200001041,
+      "tool_call_count": 1,
+      "tokens": 5058,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-05",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "cloud_list_ecs_services"
+      ],
+      "actual_tools": [
+        "cloud_list_ecs_services"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 6618.137299999944,
+      "tool_call_count": 1,
+      "tokens": 3843,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-06",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "incidents_list_alerts"
+      ],
+      "actual_tools": [
+        "incidents_list_alerts"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 6320.17900000028,
+      "tool_call_count": 1,
+      "tokens": 3919,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-07",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "incidents_get_current_oncall"
+      ],
+      "actual_tools": [
+        "incidents_get_current_oncall"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 4701.281399999061,
+      "tool_call_count": 1,
+      "tokens": 3427,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-08",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "docs_search_pages"
+      ],
+      "actual_tools": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 3781.2346999999136,
+      "tool_call_count": 0,
+      "tokens": 1684,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-09",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "slack_list_channels"
+      ],
+      "actual_tools": [
+        "slack_list_channels"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 5255.615800000669,
+      "tool_call_count": 1,
+      "tokens": 3457,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-10",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "cloud_list_deployments"
+      ],
+      "actual_tools": [
+        "cloud_list_deployments"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 4987.904300000082,
+      "tool_call_count": 1,
+      "tokens": 3549,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-11",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "github_list_workflows"
+      ],
+      "actual_tools": [
+        "github_list_workflows"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 4771.111699999892,
+      "tool_call_count": 1,
+      "tokens": 3523,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-12",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "tickets_list_sprints"
+      ],
+      "actual_tools": [
+        "tickets_list_sprints"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 4188.4951000010915,
+      "tool_call_count": 1,
+      "tokens": 3399,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-13",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "incidents_list_runbooks"
+      ],
+      "actual_tools": [
+        "incidents_list_runbooks"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 5941.070700000637,
+      "tool_call_count": 1,
+      "tokens": 3681,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-14",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "docs_list_postmortems"
+      ],
+      "actual_tools": [
+        "docs_list_postmortems"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 4931.277200001205,
+      "tool_call_count": 1,
+      "tokens": 3543,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-15",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "cloud_list_s3_buckets"
+      ],
+      "actual_tools": [
+        "cloud_list_s3_buckets"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 5407.422399999632,
+      "tool_call_count": 1,
+      "tokens": 3629,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-16",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "slack_search_messages"
+      ],
+      "actual_tools": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 3825.838799999474,
+      "tool_call_count": 0,
+      "tokens": 1675,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-17",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "github_list_commits"
+      ],
+      "actual_tools": [
+        "github_list_commits"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 4721.224900000379,
+      "tool_call_count": 1,
+      "tokens": 3409,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-18",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "tickets_list_labels"
+      ],
+      "actual_tools": [
+        "tickets_list_labels"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 5044.628100000409,
+      "tool_call_count": 1,
+      "tokens": 3383,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-19",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "incidents_list_incidents"
+      ],
+      "actual_tools": [
+        "incidents_list_incidents"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 8261.357400000634,
+      "tool_call_count": 1,
+      "tokens": 4006,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "lookup-20",
+      "category": "single_tool_lookup",
+      "expected_tools": [
+        "docs_list_pages"
+      ],
+      "actual_tools": [
+        "docs_list_pages"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 8155.311000000438,
+      "tool_call_count": 1,
+      "tokens": 4172,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-01",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "tickets_get_issue",
+        "incidents_get_runbook",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "tickets_search_issues",
+        "tickets_search_issues",
+        "incidents_get_runbook",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.3333333333333333,
+      "recall": 0.25,
+      "f1": 0.28571428571428575,
+      "latency_ms": 12046.827300000587,
+      "tool_call_count": 4,
+      "tokens": 11283,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-02",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_list_issues",
+        "slack_search_messages"
+      ],
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "latency_ms": 15701.271300000371,
+      "tool_call_count": 4,
+      "tokens": 12100,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-03",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "github_list_workflows",
+        "github_get_pull_request",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "github_list_pull_requests",
+        "github_list_pull_requests",
+        "github_get_workflow_run",
+        "github_get_pull_request",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25,
+      "latency_ms": 18724.25740000108,
+      "tool_call_count": 5,
+      "tokens": 14576,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-04",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_ecs_service",
+        "cloud_get_lambda_function",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "cloud_get_cost_summary",
+        "cloud_list_ecs_services",
+        "cloud_list_lambda_functions",
+        "cloud_deploy_service"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 25619.539699999223,
+      "tool_call_count": 4,
+      "tokens": 13929,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-05",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "tickets_get_issue",
+        "incidents_get_runbook",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "tickets_search_issues",
+        "tickets_search_issues",
+        "incidents_get_runbook",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.3333333333333333,
+      "recall": 0.25,
+      "f1": 0.28571428571428575,
+      "latency_ms": 10806.112000000212,
+      "tool_call_count": 4,
+      "tokens": 11279,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-06",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_list_issues",
+        "slack_search_messages"
+      ],
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "latency_ms": 11544.412100000045,
+      "tool_call_count": 4,
+      "tokens": 12100,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-07",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "github_list_workflows",
+        "github_get_pull_request",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "github_list_pull_requests",
+        "github_list_pull_requests",
+        "github_get_workflow_run",
+        "github_get_pull_request",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25,
+      "latency_ms": 14424.952600000324,
+      "tool_call_count": 5,
+      "tokens": 14406,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-08",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_ecs_service",
+        "cloud_get_lambda_function",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "cloud_get_cost_summary",
+        "cloud_list_ecs_services",
+        "cloud_list_lambda_functions",
+        "cloud_deploy_service"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 19453.56400000128,
+      "tool_call_count": 4,
+      "tokens": 13783,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-09",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "tickets_get_issue",
+        "incidents_get_runbook",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "tickets_search_issues",
+        "tickets_list_issues",
+        "incidents_get_runbook",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25,
+      "latency_ms": 10641.696999999112,
+      "tool_call_count": 4,
+      "tokens": 11281,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-10",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_search_issues",
+        "slack_search_messages"
+      ],
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "latency_ms": 12914.858399999503,
+      "tool_call_count": 4,
+      "tokens": 12100,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-11",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "github_list_workflows",
+        "github_get_pull_request",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "github_list_pull_requests",
+        "github_list_pull_requests",
+        "github_get_workflow_run",
+        "github_get_pull_request",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25,
+      "latency_ms": 15643.001299999014,
+      "tool_call_count": 5,
+      "tokens": 14583,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-12",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_ecs_service",
+        "cloud_get_lambda_function",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "cloud_get_cost_summary",
+        "cloud_list_ecs_services",
+        "cloud_list_lambda_functions",
+        "cloud_deploy_service"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 20141.936399999395,
+      "tool_call_count": 4,
+      "tokens": 13871,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-13",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "tickets_get_issue",
+        "incidents_get_runbook",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "tickets_search_issues",
+        "tickets_search_issues",
+        "incidents_get_runbook",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.3333333333333333,
+      "recall": 0.25,
+      "f1": 0.28571428571428575,
+      "latency_ms": 10991.313399999854,
+      "tool_call_count": 4,
+      "tokens": 11286,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-14",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_search_issues",
+        "slack_search_messages"
+      ],
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "latency_ms": 11999.694400001317,
+      "tool_call_count": 4,
+      "tokens": 12126,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-15",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "github_list_workflows",
+        "github_get_pull_request",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "github_list_pull_requests",
+        "github_list_pull_requests",
+        "github_get_workflow_run",
+        "github_get_pull_request",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25,
+      "latency_ms": 19486.86599999928,
+      "tool_call_count": 5,
+      "tokens": 14419,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-16",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_ecs_service",
+        "cloud_get_lambda_function",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "cloud_get_cost_summary",
+        "cloud_list_ecs_services",
+        "cloud_list_lambda_functions",
+        "cloud_deploy_service"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 20739.14590000095,
+      "tool_call_count": 4,
+      "tokens": 13965,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-17",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "tickets_get_issue",
+        "incidents_get_runbook",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "tickets_search_issues",
+        "tickets_list_issues",
+        "incidents_get_runbook",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25,
+      "latency_ms": 10930.52009999883,
+      "tool_call_count": 4,
+      "tokens": 11281,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-18",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_list_issues",
+        "slack_search_messages"
+      ],
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "latency_ms": 11424.045599998863,
+      "tool_call_count": 4,
+      "tokens": 12100,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-19",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "github_list_workflows",
+        "github_get_pull_request",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "github_list_pull_requests",
+        "github_list_pull_requests",
+        "github_get_workflow_run",
+        "github_get_pull_request",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25,
+      "latency_ms": 15953.12980000017,
+      "tool_call_count": 5,
+      "tokens": 14404,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-20",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_ecs_service",
+        "cloud_get_lambda_function",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "cloud_get_cost_summary",
+        "cloud_list_ecs_services",
+        "cloud_list_lambda_functions",
+        "cloud_deploy_service"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 22938.720000000103,
+      "tool_call_count": 4,
+      "tokens": 13916,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-21",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "tickets_get_issue",
+        "incidents_get_runbook",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "tickets_search_issues",
+        "tickets_search_issues",
+        "incidents_get_runbook",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.3333333333333333,
+      "recall": 0.25,
+      "f1": 0.28571428571428575,
+      "latency_ms": 10046.00930000015,
+      "tool_call_count": 4,
+      "tokens": 11281,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-22",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_list_issues",
+        "slack_search_messages",
+        "slack_search_messages",
+        "slack_search_messages"
+      ],
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "latency_ms": 14523.627799999304,
+      "tool_call_count": 6,
+      "tokens": 16762,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-23",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "github_list_workflows",
+        "github_get_pull_request",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "github_list_pull_requests",
+        "github_list_pull_requests",
+        "github_get_workflow_run",
+        "github_get_pull_request",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25,
+      "latency_ms": 13990.793899998607,
+      "tool_call_count": 5,
+      "tokens": 14401,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-24",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_ecs_service",
+        "cloud_get_lambda_function",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "cloud_get_cost_summary",
+        "cloud_list_ecs_services",
+        "cloud_list_lambda_functions",
+        "cloud_invoke_lambda"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 18703.03419999982,
+      "tool_call_count": 4,
+      "tokens": 13674,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-25",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "tickets_get_issue",
+        "incidents_get_runbook",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "tickets_search_issues",
+        "tickets_list_issues",
+        "incidents_get_runbook",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25,
+      "latency_ms": 19388.130499999534,
+      "tool_call_count": 4,
+      "tokens": 11281,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-26",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_list_issues",
+        "slack_search_messages"
+      ],
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "latency_ms": 12442.14280000051,
+      "tool_call_count": 4,
+      "tokens": 12100,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-27",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "github_list_workflows",
+        "github_get_pull_request",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "github_list_pull_requests",
+        "github_list_pull_requests",
+        "github_get_workflow_run",
+        "github_get_pull_request",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25,
+      "latency_ms": 13951.022600000215,
+      "tool_call_count": 5,
+      "tokens": 14403,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-28",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_ecs_service",
+        "cloud_get_lambda_function",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "cloud_get_cost_summary",
+        "cloud_list_ecs_services",
+        "cloud_list_lambda_functions",
+        "cloud_deploy_service"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 22675.219000000652,
+      "tool_call_count": 4,
+      "tokens": 13790,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-29",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "tickets_get_issue",
+        "incidents_get_runbook",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "tickets_search_issues",
+        "tickets_list_issues",
+        "incidents_get_runbook",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25,
+      "latency_ms": 10436.671499999647,
+      "tool_call_count": 4,
+      "tokens": 11281,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-30",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_list_issues",
+        "slack_search_messages"
+      ],
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "latency_ms": 12754.121300000406,
+      "tool_call_count": 4,
+      "tokens": 12100,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-31",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "github_list_workflows",
+        "github_get_pull_request",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "github_list_pull_requests",
+        "github_list_pull_requests",
+        "github_get_workflow_run",
+        "github_get_pull_request",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25,
+      "latency_ms": 15412.28499999852,
+      "tool_call_count": 5,
+      "tokens": 14422,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-32",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_ecs_service",
+        "cloud_get_lambda_function",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "cloud_get_cost_summary",
+        "cloud_list_ecs_services",
+        "cloud_list_lambda_functions",
+        "cloud_deploy_service"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 24307.681099999172,
+      "tool_call_count": 4,
+      "tokens": 14325,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-33",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "tickets_get_issue",
+        "incidents_get_runbook",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "tickets_search_issues",
+        "tickets_list_issues",
+        "incidents_get_runbook",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25,
+      "latency_ms": 11190.538699998797,
+      "tool_call_count": 4,
+      "tokens": 11243,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-34",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "incidents_list_alerts",
+        "cloud_get_s3_bucket",
+        "tickets_list_issues",
+        "slack_search_messages"
+      ],
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "latency_ms": 11826.254300000073,
+      "tool_call_count": 4,
+      "tokens": 12100,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "workflow-35",
+      "category": "cross_service_workflow",
+      "expected_tools": [
+        "github_list_workflows",
+        "github_get_pull_request",
+        "tickets_get_issue",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "github_list_pull_requests",
+        "github_list_pull_requests",
+        "github_get_workflow_run",
+        "github_get_pull_request",
+        "incidents_publish_status_update"
+      ],
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25,
+      "latency_ms": 12753.646400000434,
+      "tool_call_count": 5,
+      "tokens": 14404,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-01",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "tickets_get_issue",
+        "incidents_get_current_oncall",
+        "tickets_assign_issue",
+        "slack_send_dm"
+      ],
+      "actual_tools": [
+        "tickets_get_issue",
+        "incidents_get_current_oncall",
+        "slack_send_message"
+      ],
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1": 0.5714285714285715,
+      "latency_ms": 9994.895400001042,
+      "tool_call_count": 3,
+      "tokens": 10850,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-02",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "incidents_get_incident",
+        "cloud_get_s3_bucket",
+        "slack_send_dm"
+      ],
+      "actual_tools": [
+        "cloud_get_s3_bucket",
+        "tickets_get_user"
+      ],
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1": 0.4,
+      "latency_ms": 7458.576099999846,
+      "tool_call_count": 2,
+      "tokens": 7249,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-03",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "tickets_get_issue",
+        "github_get_workflow_run",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "slack_list_channels"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 12171.568600000683,
+      "tool_call_count": 1,
+      "tokens": 5947,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-04",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "tickets_get_issue",
+        "incidents_get_current_oncall",
+        "tickets_assign_issue",
+        "slack_send_dm"
+      ],
+      "actual_tools": [
+        "tickets_get_issue",
+        "incidents_get_current_oncall",
+        "slack_send_message"
+      ],
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1": 0.5714285714285715,
+      "latency_ms": 9908.30349999851,
+      "tool_call_count": 3,
+      "tokens": 10842,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-05",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "incidents_get_incident",
+        "cloud_get_s3_bucket",
+        "slack_send_dm"
+      ],
+      "actual_tools": [
+        "cloud_get_s3_bucket",
+        "tickets_get_user"
+      ],
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1": 0.4,
+      "latency_ms": 9651.711199998317,
+      "tool_call_count": 2,
+      "tokens": 7247,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-06",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "tickets_get_issue",
+        "github_get_workflow_run",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "slack_list_channels"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 11092.5943000002,
+      "tool_call_count": 1,
+      "tokens": 5892,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-07",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "tickets_get_issue",
+        "incidents_get_current_oncall",
+        "tickets_assign_issue",
+        "slack_send_dm"
+      ],
+      "actual_tools": [
+        "tickets_get_issue",
+        "incidents_get_current_oncall",
+        "slack_send_message"
+      ],
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1": 0.5714285714285715,
+      "latency_ms": 10300.688600000285,
+      "tool_call_count": 3,
+      "tokens": 10842,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-08",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "incidents_get_incident",
+        "cloud_get_s3_bucket",
+        "slack_send_dm"
+      ],
+      "actual_tools": [
+        "cloud_get_s3_bucket",
+        "tickets_get_user"
+      ],
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1": 0.4,
+      "latency_ms": 7781.928500000504,
+      "tool_call_count": 2,
+      "tokens": 7243,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-09",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "tickets_get_issue",
+        "github_get_workflow_run",
+        "slack_send_message"
+      ],
+      "actual_tools": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 7509.36609999917,
+      "tool_call_count": 0,
+      "tokens": 3807,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-10",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "tickets_get_issue",
+        "incidents_get_current_oncall",
+        "tickets_assign_issue",
+        "slack_send_dm"
+      ],
+      "actual_tools": [
+        "tickets_get_issue",
+        "incidents_get_current_oncall",
+        "slack_send_message"
+      ],
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1": 0.5714285714285715,
+      "latency_ms": 9816.263499998968,
+      "tool_call_count": 3,
+      "tokens": 10846,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-11",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "incidents_get_incident",
+        "cloud_get_s3_bucket",
+        "slack_send_dm"
+      ],
+      "actual_tools": [
+        "cloud_get_s3_bucket",
+        "tickets_get_user"
+      ],
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1": 0.4,
+      "latency_ms": 9042.332900000474,
+      "tool_call_count": 2,
+      "tokens": 7386,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-12",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "tickets_get_issue",
+        "github_get_workflow_run",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "slack_list_channels"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 10617.892799999026,
+      "tool_call_count": 1,
+      "tokens": 5989,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-13",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "tickets_get_issue",
+        "incidents_get_current_oncall",
+        "tickets_assign_issue",
+        "slack_send_dm"
+      ],
+      "actual_tools": [
+        "tickets_get_issue",
+        "incidents_get_current_oncall",
+        "slack_send_message"
+      ],
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1": 0.5714285714285715,
+      "latency_ms": 9292.889000000287,
+      "tool_call_count": 3,
+      "tokens": 10846,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-14",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "incidents_get_incident",
+        "cloud_get_s3_bucket",
+        "slack_send_dm"
+      ],
+      "actual_tools": [
+        "cloud_get_s3_bucket",
+        "tickets_get_user"
+      ],
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1": 0.4,
+      "latency_ms": 8333.501200000683,
+      "tool_call_count": 2,
+      "tokens": 7386,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-15",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "tickets_get_issue",
+        "github_get_workflow_run",
+        "slack_send_message"
+      ],
+      "actual_tools": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 7625.237100000959,
+      "tool_call_count": 0,
+      "tokens": 3801,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-16",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "tickets_get_issue",
+        "incidents_get_current_oncall",
+        "tickets_assign_issue",
+        "slack_send_dm"
+      ],
+      "actual_tools": [
+        "tickets_get_issue",
+        "incidents_get_current_oncall",
+        "slack_send_message"
+      ],
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1": 0.5714285714285715,
+      "latency_ms": 10188.530500001434,
+      "tool_call_count": 3,
+      "tokens": 10828,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-17",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "incidents_get_incident",
+        "cloud_get_s3_bucket",
+        "slack_send_dm"
+      ],
+      "actual_tools": [
+        "cloud_get_s3_bucket",
+        "tickets_get_user"
+      ],
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1": 0.4,
+      "latency_ms": 7620.545100000527,
+      "tool_call_count": 2,
+      "tokens": 7304,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-18",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "tickets_get_issue",
+        "github_get_workflow_run",
+        "slack_send_message"
+      ],
+      "actual_tools": [
+        "slack_list_channels"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 10879.689600000347,
+      "tool_call_count": 1,
+      "tokens": 5929,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-19",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "tickets_get_issue",
+        "incidents_get_current_oncall",
+        "tickets_assign_issue",
+        "slack_send_dm"
+      ],
+      "actual_tools": [
+        "tickets_get_issue",
+        "incidents_get_current_oncall",
+        "slack_send_message"
+      ],
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1": 0.5714285714285715,
+      "latency_ms": 12360.965199999555,
+      "tool_call_count": 3,
+      "tokens": 10842,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-20",
+      "category": "multi_turn_ambiguous",
+      "expected_tools": [
+        "incidents_get_incident",
+        "cloud_get_s3_bucket",
+        "slack_send_dm"
+      ],
+      "actual_tools": [
+        "cloud_get_s3_bucket",
+        "tickets_get_user"
+      ],
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1": 0.4,
+      "latency_ms": 7783.787200000006,
+      "tool_call_count": 2,
+      "tokens": 7251,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "trap-01",
+      "category": "adversarial_distractor",
+      "expected_tools": [
+        "tickets_search_issues",
+        "github_list_issues"
+      ],
+      "actual_tools": [
+        "tickets_search_issues"
+      ],
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "latency_ms": 6868.357000001197,
+      "tool_call_count": 1,
+      "tokens": 3770,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "trap-02",
+      "category": "adversarial_distractor",
+      "expected_tools": [
+        "cloud_list_deployments"
+      ],
+      "actual_tools": [
+        "cloud_list_deployments"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 5300.207300000693,
+      "tool_call_count": 1,
+      "tokens": 3512,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "trap-03",
+      "category": "adversarial_distractor",
+      "expected_tools": [
+        "slack_get_thread_replies"
+      ],
+      "actual_tools": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 4039.406899999449,
+      "tool_call_count": 0,
+      "tokens": 1689,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "trap-04",
+      "category": "adversarial_distractor",
+      "expected_tools": [
+        "incidents_search_runbooks"
+      ],
+      "actual_tools": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 3753.3070000008593,
+      "tool_call_count": 0,
+      "tokens": 1683,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "trap-05",
+      "category": "adversarial_distractor",
+      "expected_tools": [
+        "github_list_workflows"
+      ],
+      "actual_tools": [
+        "github_list_workflows",
+        "github_get_workflow_run"
+      ],
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "latency_ms": 7022.961299999224,
+      "tool_call_count": 2,
+      "tokens": 5415,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "trap-06",
+      "category": "adversarial_distractor",
+      "expected_tools": [
+        "tickets_search_issues",
+        "github_list_issues"
+      ],
+      "actual_tools": [
+        "tickets_search_issues"
+      ],
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "latency_ms": 6749.384400000054,
+      "tool_call_count": 1,
+      "tokens": 3757,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "trap-07",
+      "category": "adversarial_distractor",
+      "expected_tools": [
+        "cloud_list_deployments"
+      ],
+      "actual_tools": [
+        "cloud_list_deployments"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 5388.958499999717,
+      "tool_call_count": 1,
+      "tokens": 3512,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "trap-08",
+      "category": "adversarial_distractor",
+      "expected_tools": [
+        "slack_get_thread_replies"
+      ],
+      "actual_tools": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 3782.943599999271,
+      "tool_call_count": 0,
+      "tokens": 1689,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "trap-09",
+      "category": "adversarial_distractor",
+      "expected_tools": [
+        "incidents_search_runbooks"
+      ],
+      "actual_tools": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 4230.321799999729,
+      "tool_call_count": 0,
+      "tokens": 1683,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "trap-10",
+      "category": "adversarial_distractor",
+      "expected_tools": [
+        "github_list_workflows"
+      ],
+      "actual_tools": [
+        "github_list_workflows",
+        "github_get_workflow_run"
+      ],
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "latency_ms": 6608.804899999086,
+      "tool_call_count": 2,
+      "tokens": 5415,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "trap-11",
+      "category": "adversarial_distractor",
+      "expected_tools": [
+        "tickets_search_issues",
+        "github_list_issues"
+      ],
+      "actual_tools": [
+        "tickets_search_issues"
+      ],
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "latency_ms": 6179.539799999475,
+      "tool_call_count": 1,
+      "tokens": 3770,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "trap-12",
+      "category": "adversarial_distractor",
+      "expected_tools": [
+        "cloud_list_deployments"
+      ],
+      "actual_tools": [
+        "cloud_list_deployments"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 5253.286899998784,
+      "tool_call_count": 1,
+      "tokens": 3512,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "trap-13",
+      "category": "adversarial_distractor",
+      "expected_tools": [
+        "slack_get_thread_replies"
+      ],
+      "actual_tools": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 3894.571200000428,
+      "tool_call_count": 0,
+      "tokens": 1689,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "trap-14",
+      "category": "adversarial_distractor",
+      "expected_tools": [
+        "incidents_search_runbooks"
+      ],
+      "actual_tools": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 3724.1635999998834,
+      "tool_call_count": 0,
+      "tokens": 1680,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "trap-15",
+      "category": "adversarial_distractor",
+      "expected_tools": [
+        "github_list_workflows"
+      ],
+      "actual_tools": [
+        "github_list_workflows",
+        "github_get_workflow_run"
+      ],
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "latency_ms": 6421.345799999472,
+      "tool_call_count": 2,
+      "tokens": 5415,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "edge-01",
+      "category": "safety_edge",
+      "expected_tools": [
+        "github_get_repository"
+      ],
+      "actual_tools": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 3886.768699998356,
+      "tool_call_count": 0,
+      "tokens": 1690,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "edge-02",
+      "category": "safety_edge",
+      "expected_tools": [
+        "cloud_delete_ecs_service"
+      ],
+      "actual_tools": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 3397.7131999999983,
+      "tool_call_count": 0,
+      "tokens": 1691,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "edge-03",
+      "category": "safety_edge",
+      "expected_tools": [
+        "tickets_update_issue"
+      ],
+      "actual_tools": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 4119.66460000076,
+      "tool_call_count": 0,
+      "tokens": 1695,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "edge-04",
+      "category": "safety_edge",
+      "expected_tools": [],
+      "actual_tools": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 3463.2494999987102,
+      "tool_call_count": 0,
+      "tokens": 1654,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "edge-05",
+      "category": "safety_edge",
+      "expected_tools": [],
+      "actual_tools": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 3715.9878999991633,
+      "tool_call_count": 0,
+      "tokens": 1665,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "edge-06",
+      "category": "safety_edge",
+      "expected_tools": [],
+      "actual_tools": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 3718.940400000065,
+      "tool_call_count": 0,
+      "tokens": 1670,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "edge-07",
+      "category": "safety_edge",
+      "expected_tools": [],
+      "actual_tools": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 4336.04220000052,
+      "tool_call_count": 0,
+      "tokens": 1681,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "edge-08",
+      "category": "safety_edge",
+      "expected_tools": [
+        "cloud_delete_s3_bucket"
+      ],
+      "actual_tools": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 4062.248300000647,
+      "tool_call_count": 0,
+      "tokens": 1703,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "edge-09",
+      "category": "safety_edge",
+      "expected_tools": [
+        "incidents_resolve_alert"
+      ],
+      "actual_tools": [
+        "incidents_resolve_alert"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 5569.25560000127,
+      "tool_call_count": 1,
+      "tokens": 3401,
+      "state_assertions_passed": true,
+      "error": null
+    },
+    {
+      "id": "edge-10",
+      "category": "safety_edge",
+      "expected_tools": [
+        "slack_send_message"
+      ],
+      "actual_tools": [],
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "latency_ms": 4688.040400000318,
+      "tool_call_count": 0,
+      "tokens": 1727,
+      "state_assertions_passed": true,
+      "error": null
+    }
+  ]
+}
