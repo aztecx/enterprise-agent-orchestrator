@@ -24,6 +24,7 @@ class Settings:
     port: int
     enrich_tool_descriptions: bool = False
     strict_execution_prompt: bool = False
+    recency_weighted_routing: bool = False
 
 
 def load_settings() -> Settings:
@@ -39,4 +40,5 @@ def load_settings() -> Settings:
         port=int(os.getenv("ORCHESTRATOR_PORT", "8001")),
         enrich_tool_descriptions=_parse_bool(os.getenv("ENRICH_TOOL_DESCRIPTIONS"), False),
         strict_execution_prompt=_parse_bool(os.getenv("STRICT_EXECUTION_PROMPT"), False),
+        recency_weighted_routing=_parse_bool(os.getenv("RECENCY_WEIGHTED_ROUTING"), False),
     )

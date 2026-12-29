@@ -1,9 +1,10 @@
 # Enterprise Agent Orchestrator
 
+[![CI](https://github.com/aztecx/enterprise-agent-orchestrator/actions/workflows/ci.yml/badge.svg)](https://github.com/aztecx/enterprise-agent-orchestrator/actions/workflows/ci.yml)
 ![Status: In Progress](https://img.shields.io/badge/Status-In%20Progress-yellow)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688)
-![230 Tests Passing](https://img.shields.io/badge/Tests-230%20Passing-brightgreen)
+![233 Tests Passing](https://img.shields.io/badge/Tests-233%20Passing-brightgreen)
 ![180 Mock Tools](https://img.shields.io/badge/Mock%20Tools-180%20Across%206%20Domains-purple)
 
 > **Research & Engineering Note (Work in Progress):**  
@@ -91,6 +92,7 @@ To separate **routing architecture gains** from **metadata & prompt gains**, we 
 2. **`single_tool_lookup` Solved:** All three retrieval routers jumped from `0.850` → **`1.000`** (`20/20`).
 3. **Cost–Accuracy Pareto Frontier:** `hybrid_rrf_enriched` (`0.481` F1, `$1.86/1k`) edges out `grep_discovery` on `cross_service_workflow` (`0.318` vs. `0.312`) at nearly half the token cost (`9.3k` vs. `17.8k`).
 4. **Root-Cause Failure Analysis:** `cross_service_workflow` (`35/35` Mixed failures) is bottlenecked by a Turn 3 `slack_send_message` blind spot and `list_*` → `get_*` chaining; `vector_enriched`'s `adversarial_distractor` drop (`0.733` → `0.467`) was caused by same-domain sibling-verb shifts (`list_runbooks` vs. `search_runbooks`, over-calling `get_workflow_run`), not cross-domain traps.
+5. **Negative Ablation (`RECENCY_WEIGHTED_ROUTING=true`):** Testing recency-weighted multi-turn retrieval (`0.75 * curr + 0.25 * hist`) on `hybrid_rrf_enriched` yielded `-0.006` F1 (`0.481` → `0.475`, still `0/35` on Turn 3 `slack_send_message`), falsifying the history-dilution hypothesis and confirming the bottleneck is summary vocabulary / intent bridging.
 
 ---
 
@@ -132,6 +134,7 @@ ORCHESTRATOR_PORT=8001
 # Optional Phase 2 ablation flags (default: false)
 ENRICH_TOOL_DESCRIPTIONS=false   # apply cached 1-sentence tool summaries to all routers
 STRICT_EXECUTION_PROMPT=false    # append strict tool-execution guidance to non-discovery routers
+RECENCY_WEIGHTED_ROUTING=false   # weight current turn 0.75 vs. prior user turns 0.25 in BM25/Vector/Hybrid
 ```
 
 ### 3. Run the Services

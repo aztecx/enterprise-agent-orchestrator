@@ -15,11 +15,17 @@ class HybridRRFRouter(BaseRouter):
         bm25_router: BM25Router | None = None,
         vector_router: VectorRouter | None = None,
         rrf_k: int = 60,
+        recency_weighted: bool = False,
         **vector_kwargs: Any,
     ) -> None:
         super().__init__(tools)
-        self.bm25_router = bm25_router or BM25Router(tools)
-        self.vector_router = vector_router or VectorRouter(tools, **vector_kwargs)
+        self.recency_weighted = recency_weighted
+        self.bm25_router = bm25_router or BM25Router(
+            tools, recency_weighted=recency_weighted
+        )
+        self.vector_router = vector_router or VectorRouter(
+            tools, recency_weighted=recency_weighted, **vector_kwargs
+        )
         self.rrf_k = rrf_k
 
     def select_tools(

@@ -601,6 +601,94 @@ def test_runner_health_strategy_check(monkeypatch, tmp_path):
         )
 
 
+def test_bm25_recency_weighted_boosts_turn3_over_history():
+    tools = _sanitized_tools()
+    history = [
+        {"role": "user", "content": "Investigate the cloud cost spike across ECS services."},
+        {"role": "user", "content": "Inspect ECS services and Lambda functions in cloud."},
+    ]
+    turn3_query = "Send a message to the Slack channel."
+
+    flat_router = BM25Router(tools, recency_weighted=False)
+    recency_router = BM25Router(tools, recency_weighted=True)
+
+    flat_names = [t["function"]["name"] for t in flat_router.select_tools(turn3_query, history, 180)]
+    recency_names = [
+        t["function"]["name"] for t in recency_router.select_tools(turn3_query, history, 180)
+    ]
+
+    assert recency_names.index("slack_send_message") < flat_names.index("slack_send_message")
+    assert "slack_send_message" in recency_names[:5]
+
+
+def test_vector_recency_weighted_single_batch_and_weighting(tmp_path):
+    tools = _sanitized_tools()
+    client = _FakeOpenAIClient()
+    cache_file = tmp_path / "recency_vec_cache.json"
+
+    router = VectorRouter(
+        tools,
+        client=client,
+        cache_path=cache_file,
+        recency_weighted=True,
+    )
+    # 1 call during init to embed 180 tools.
+    assert len(client.embeddings.calls) == 1
+
+    history = [
+        {"role": "user", "content": "Check GitHub pull request repo workflow PR"},
+        {"role": "user", "content": "Check GitHub pull request repo workflow PR"},
+    ]
+    selected = router.select_tools("Send a Slack DM message", history=history, top_k=5)
+
+    # Exactly 1 batched embeddings.create call for the query with 2 inputs: [curr, context].
+    assert len(client.embeddings.calls) == 2
+    batch_inputs = client.embeddings.calls[1][1]
+    assert len(batch_inputs) == 2
+    assert batch_inputs[0] == "Send a Slack DM message"
+    assert "GitHub pull request" in batch_inputs[1]
+
+    # Current turn (Slack) outweighs prior heavy GitHub history.
+    assert all(t["function"]["name"].startswith("slack_") for t in selected)
+
+
+def test_hybrid_rrf_propagates_recency_weighted(tmp_path):
+    tools = _sanitized_tools()
+    client = _FakeOpenAIClient()
+    cache_file = tmp_path / "hybrid_recency_cache.json"
+
+    hybrid = HybridRRFRouter(
+        tools,
+        client=client,
+        cache_path=cache_file,
+        recency_weighted=True,
+    )
+    assert hybrid.recency_weighted is True
+    assert hybrid.bm25_router.recency_weighted is True
+    assert hybrid.vector_router.recency_weighted is True
+
+    settings = Settings(
+        openai_api_key="test",
+        openai_model="gpt-4o-mini",
+        embedding_model="text-embedding-3-small",
+        mock_server_url="http://localhost:8000",
+        router_strategy="hybrid_rrf",
+        top_k=15,
+        port=8001,
+        recency_weighted_routing=True,
+    )
+    from_factory = create_router(
+        "hybrid_rrf",
+        tools,
+        settings=settings,
+        client=client,
+        cache_path=cache_file,
+    )
+    assert isinstance(from_factory, HybridRRFRouter)
+    assert from_factory.bm25_router.recency_weighted is True
+    assert from_factory.vector_router.recency_weighted is True
+
+
 def test_create_router_factory(tmp_path):
     tools = _sanitized_tools()
     client = _FakeOpenAIClient()

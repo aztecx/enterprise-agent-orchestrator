@@ -22,18 +22,23 @@ def create_router(
     """Instantiate a router by strategy name."""
     normalized = (strategy or "passthrough").strip().lower()
     if normalized == "bm25":
-        return BM25Router(tools)
+        router_kwargs = dict(kwargs)
+        if settings is not None:
+            router_kwargs.setdefault("recency_weighted", settings.recency_weighted_routing)
+        return BM25Router(tools, **router_kwargs)
     if normalized == "vector":
         router_kwargs = dict(kwargs)
         if settings is not None:
             router_kwargs.setdefault("model", settings.embedding_model)
             router_kwargs.setdefault("api_key", settings.openai_api_key)
+            router_kwargs.setdefault("recency_weighted", settings.recency_weighted_routing)
         return VectorRouter(tools, **router_kwargs)
     if normalized == "hybrid_rrf":
         router_kwargs = dict(kwargs)
         if settings is not None:
             router_kwargs.setdefault("model", settings.embedding_model)
             router_kwargs.setdefault("api_key", settings.openai_api_key)
+            router_kwargs.setdefault("recency_weighted", settings.recency_weighted_routing)
         return HybridRRFRouter(tools, **router_kwargs)
     if normalized == "llm_selector":
         router_kwargs = dict(kwargs)

@@ -40,12 +40,14 @@ class VectorRouter(BaseRouter):
         model: str = "text-embedding-3-small",
         cache_path: str | Path = "data/tool_embeddings_cache.json",
         api_key: str | None = None,
+        recency_weighted: bool = False,
     ) -> None:
         super().__init__(tools)
         self._client = client
         self._api_key = api_key
         self.model = model
         self.cache_path = Path(cache_path)
+        self.recency_weighted = recency_weighted
         self._matrix: np.ndarray = np.empty((0, 0), dtype=np.float32)
 
         if self.tools:
@@ -125,15 +127,24 @@ class VectorRouter(BaseRouter):
             for msg in history
             if msg.get("role") == "user" and isinstance(msg.get("content"), str)
         ][-2:]
-        search_text = " ".join([*recent_user_msgs, query]).strip()
-        if not search_text:
+        context_query = " ".join([*recent_user_msgs, query]).strip()
+        curr_query = query.strip()
+        if not context_query:
             return self.tools[:top_k]
 
-        response = self.client.embeddings.create(model=self.model, input=[search_text])
-        query_vec = np.asarray(response.data[0].embedding, dtype=np.float32)
-        query_vec = _l2_normalize(query_vec)
+        if self.recency_weighted and recent_user_msgs and curr_query:
+            response = self.client.embeddings.create(
+                model=self.model, input=[curr_query, context_query]
+            )
+            ordered = sorted(response.data, key=lambda item: item.index)
+            vec_curr = _l2_normalize(np.asarray(ordered[0].embedding, dtype=np.float32))
+            vec_ctx = _l2_normalize(np.asarray(ordered[1].embedding, dtype=np.float32))
+            scores = 0.75 * (self._matrix @ vec_curr) + 0.25 * (self._matrix @ vec_ctx)
+        else:
+            response = self.client.embeddings.create(model=self.model, input=[context_query])
+            query_vec = _l2_normalize(np.asarray(response.data[0].embedding, dtype=np.float32))
+            scores = self._matrix @ query_vec
 
-        scores = self._matrix @ query_vec
         ranked_indices = sorted(
             range(len(self.tools)),
             key=lambda idx: float(scores[idx]),

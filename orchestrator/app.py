@@ -64,6 +64,7 @@ def health() -> dict[str, Any]:
         "tool_count": len(app.state.tools),
         "enrich_tool_descriptions": settings.enrich_tool_descriptions,
         "strict_execution_prompt": settings.strict_execution_prompt,
+        "recency_weighted_routing": settings.recency_weighted_routing,
     }
 
 
